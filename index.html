@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bạn có gay không?</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    background: #fff;
+  }
+  .question {
+    margin-top: 60px;
+    border: 4px solid #000;
+    padding: 20px 40px;
+    font-size: 28px;
+  }
+  .btn {
+    position: absolute;
+    border: 4px solid #000;
+    background: #fff;
+    padding: 15px 40px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: top 0.15s ease, left 0.15s ease;
+  }
+  #yesBtn {
+    top: 380px;
+    left: 30%;
+    transform: translateX(-50%);
+  }
+  #noBtn {
+    top: 380px;
+    left: 70%;
+    transform: translateX(-50%);
+  }
+  .credit {
+    position: absolute;
+    bottom: 20px;
+    font-size: 12px;
+    color: #333;
+  }
+  .lang-switch {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    border: 2px solid #000;
+    background: #fff;
+    padding: 6px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 20px;
+  }
+  .lang-switch:hover {
+    background: #f0f0f0;
+  }
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    color: #fff;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    text-align: center;
+  }
+  .overlay.show {
+    display: flex;
+  }
+  .overlay .line1 {
+    font-size: 60px;
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: popIn 0.5s ease forwards;
+  }
+  .overlay .line2 {
+    font-size: 80px;
+    font-weight: bold;
+    color: #ff3366;
+    opacity: 0;
+    animation: popIn 0.5s ease forwards 0.4s;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+  <button class="lang-switch" id="langSwitch">EN</button>
+
+  <div class="question" id="questionText">Bạn có gay không ?</div>
+
+  <button class="btn" id="yesBtn">Có</button>
+  <button class="btn" id="noBtn">Không</button>
+
+  <div class="credit">By Dinh1010</div>
+
+  <div class="overlay" id="overlay">
+    <div class="line1" id="overlayLine1">Ohhh</div>
+    <div class="line2" id="overlayLine2">Bạn là Gay !</div>
+  </div>
+
+<script>
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const overlay = document.getElementById('overlay');
+  const langSwitch = document.getElementById('langSwitch');
+  const questionText = document.getElementById('questionText');
+  const overlayLine1 = document.getElementById('overlayLine1');
+  const overlayLine2 = document.getElementById('overlayLine2');
+
+  const translations = {
+    vi: {
+      question: 'Bạn có gay không ?',
+      yes: 'Có',
+      no: 'Không',
+      line1: 'Ohhh',
+      line2: 'Bạn là Gay !',
+      switchLabel: 'EN'
+    },
+    en: {
+      question: 'Are you gay ?',
+      yes: 'Yes',
+      no: 'No',
+      line1: 'Ohhh',
+      line2: 'You are Gay !',
+      switchLabel: 'VI'
+    }
+  };
+
+  let currentLang = 'vi';
+
+  function applyLang(lang) {
+    const t = translations[lang];
+    questionText.textContent = t.question;
+    yesBtn.textContent = t.yes;
+    noBtn.textContent = t.no;
+    overlayLine1.textContent = t.line1;
+    overlayLine2.textContent = t.line2;
+    langSwitch.textContent = t.switchLabel;
+    document.documentElement.lang = lang;
+  }
+
+  langSwitch.addEventListener('click', function() {
+    currentLang = currentLang === 'vi' ? 'en' : 'vi';
+    applyLang(currentLang);
+  });
+
+  yesBtn.addEventListener('click', function() {
+    overlay.classList.add('show');
+  });
+
+  overlay.addEventListener('click', function() {
+    overlay.classList.remove('show');
+  });
+
+  function moveButtonRandomly() {
+    const margin = 20;
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+
+    const maxX = window.innerWidth - btnWidth - margin;
+    const maxY = window.innerHeight - btnHeight - margin;
+
+    const randomX = Math.random() * (maxX - margin) + margin;
+    const randomY = Math.random() * (maxY - margin) + margin;
+
+    noBtn.style.transform = 'none'; // bỏ transform căn giữa ban đầu
+    noBtn.style.left = randomX + 'px';
+    noBtn.style.top = randomY + 'px';
+  }
+
+  noBtn.addEventListener('mouseover', moveButtonRandomly);
+  noBtn.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    moveButtonRandomly();
+  });
+
+  // Phòng trường hợp click trúng (do quá nhanh) vẫn troll tiếp
+  noBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    moveButtonRandomly();
+  });
+</script>
+
+</body>
+</html>
